@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      AUTONOMIQ_STORAGE_DIR: /app/data
+      AUTONOMIQ_SECRET: ${AUTONOMIQ_SECRET:-development-only-change-me}
+    volumes:
+      - autonomiq-data:/app/data
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+volumes:
+  autonomiq-data:
